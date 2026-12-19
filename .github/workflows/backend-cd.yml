@@ -1,0 +1,21 @@
+
+name: Backend CD
+
+on:
+  workflow_run:
+    workflows: ["Backend CI"]
+    types:
+      - completed
+    branches: [main]
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deployment status
+        run: echo "UPay Backend CI successful. Ready for deployment."
+
+      - name: CD completed
+        run: echo "Continuous Deployment workflow completed."
